@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-chat-quote-fill"></i> Testimonios</h1>
+            <p>Historias de éxito de nuestra comunidad</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding:2rem 0 3rem;">
+
+        <div th:if="${param.success}" class="alert alert-success" style="margin-bottom:1.5rem;">
+            <i class="bi bi-check-circle-fill"></i> ¡Tu testimonio fue enviado correctamente! Pronto aparecerá en la lista.
+        </div>
+
+        <div class="testimonials-grid" th:if="${not #lists.isEmpty(testimonials)}">
+            <div class="testimonial-card" th:each="t : ${testimonials}">
+                <img th:src="${t.photoUrl}" th:alt="${t.name}" class="testimonial-photo"/>
+                <div class="testimonial-name" th:text="${t.name}">Nombre</div>
+                <p th:if="${t.message != null and !t.message.isEmpty()}"
+                   th:text="${t.message}"
+                   style="font-size:0.9rem; color:var(--text-secondary); text-align:center;
+                          margin:0.5rem 1rem 0; font-style:italic; line-height:1.5;">
+                </p>
+                <div class="testimonial-socials">
+                    <a th:if="${t.instagramUrl != null and !t.instagramUrl.isEmpty()}"
+                       th:href="${t.instagramUrl}" target="_blank" class="testimonial-social"
+                       title="Ver Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a th:if="${t.facebookUrl != null and !t.facebookUrl.isEmpty()}"
+                       th:href="${t.facebookUrl}" target="_blank" class="testimonial-social"
+                       title="Ver Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(testimonials)}"
+             style="text-align:center; padding:3rem 0; color:var(--text-secondary);">
+            <i class="bi bi-chat-quote" style="font-size:3rem; display:block; margin-bottom:1rem;"></i>
+            No hay testimonios disponibles aún. ¡Sé el primero en compartir tu historia!
+        </div>
+
+        <!-- Formulario solo visible para ADMIN -->
+        <div style="margin-top:3rem;" sec:authorize="hasRole('ADMIN')">
+            <h2 style="font-size:1.4rem; margin-bottom:1rem;">
+                <i class="bi bi-plus-circle"></i> Comparte tu testimonio
+            </h2>
+            <div class="card" style="max-width:540px;">
+                <div class="card-body" style="padding:2rem;">
+                    <form th:action="@{/testimonios}" th:object="${testimonialRequest}" method="post">
+
+                        <div class="form-group">
+                            <label class="form-label">Nombre completo *</label>
+                            <input type="text" th:field="*{name}" class="form-control"
+                                   placeholder="Tu nombre completo" required/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">URL de tu foto *</label>
+                            <input type="url" th:field="*{photoUrl}" class="form-control"
+                                   placeholder="https://ejemplo.com/mi-foto.jpg"
+                                   pattern="https?://.+"
+                                   title="Debe ser una URL que empiece con http:// o https://"
+                                   required/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tu mensaje *</label>
+                            <textarea th:field="*{message}"
+                                      class="form-control"
+                                      placeholder="Cuéntanos tu experiencia con Ecuador Comparte..."
+                                      rows="4"
+                                      required
+                                      style="resize:vertical;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Instagram
+                                <span style="color:var(--text-secondary); font-size:0.85rem;">(opcional)</span>
+                            </label>
+                            <input type="url" th:field="*{instagramUrl}" class="form-control"
+                                   placeholder="https://instagram.com/tu_usuario"/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                Facebook
+                                <span style="color:var(--text-secondary); font-size:0.85rem;">(opcional)</span>
+                            </label>
+                            <input type="url" th:field="*{facebookUrl}" class="form-control"
+                                   placeholder="https://facebook.com/tu_perfil"/>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+                            <i class="bi bi-send"></i> Enviar testimonio
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

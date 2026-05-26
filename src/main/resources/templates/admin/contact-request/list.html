@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-envelope-fill"></i> Solicitudes de Contacto</h1>
+            <p>Gestiona las solicitudes recibidas de usuarios</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding:2rem 1.5rem;">
+        <div class="table-card">
+            <div class="table-card-header">
+                <span class="table-card-title"><i class="bi bi-list-ul"></i> Solicitudes recibidas</span>
+                <a th:href="@{/admin}" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left"></i> Dashboard</a>
+            </div>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Propósito</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="contact : ${contacts}">
+                    <td style="color:var(--text-secondary);font-size:0.8rem;" th:text="${contact.id}">1</td>
+                    <td style="font-weight:600;" th:text="${contact.name}">Nombre</td>
+                    <td th:text="${contact.email}">email@email.com</td>
+                    <td th:text="${contact.telephone}">123456789</td>
+                    <td><span class="badge" th:text="${contact.purpose.visualName}">Propósito</span></td>
+                    <td th:text="${#temporals.format(contact.creationDate, 'dd/MM/yyyy HH:mm')}">Fecha</td>
+                    <td>
+                        <a th:href="@{/admin/contact-requests/delete/{id}(id=${contact.id})}"
+                           class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(contacts)}">
+                    <td colspan="7" style="text-align:center;padding:2.5rem;color:var(--text-secondary);">
+                        <i class="bi bi-inbox" style="font-size:1.8rem;display:block;margin-bottom:0.5rem;opacity:0.3;"></i>
+                        No hay solicitudes de contacto
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

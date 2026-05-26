@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head>
+    <th:block th:fragment="styles">
+        <style>
+            body { background: var(--bg-surface) !important; }
+        </style>
+    </th:block>
+</head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-section-label">Panel</div>
+            <a th:href="@{/admin}" class="sidebar-link active">
+                <i class="bi bi-grid-3x3-gap-fill"></i> Dashboard
+            </a>
+
+            <div class="sidebar-section-label">Contenido</div>
+            <a th:href="@{/admin/news}" class="sidebar-link">
+                <i class="bi bi-newspaper"></i> Noticias
+            </a>
+            <a th:href="@{/admin/testimonials}" class="sidebar-link">
+                <i class="bi bi-chat-quote-fill"></i> Testimonios
+            </a>
+            <a th:href="@{/admin/contact-requests}" class="sidebar-link">
+                <i class="bi bi-envelope-fill"></i> Solicitudes
+            </a>
+
+            <div class="sidebar-section-label">Cuenta</div>
+            <a th:href="@{/}" class="sidebar-link">
+                <i class="bi bi-house-fill"></i> Ir al sitio
+            </a>
+            <a th:href="@{/logout}" class="sidebar-link">
+                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+            </a>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="dashboard-main">
+
+            <!-- Encabezado -->
+            <div style="margin-bottom:2rem;">
+                <h1 style="font-family:var(--font-display);font-size:1.7rem;font-weight:800;margin-bottom:0.3rem;">
+                    Bienvenido al Dashboard
+                </h1>
+                <p style="color:var(--text-secondary);font-size:0.9rem;">
+                    Gestiona todo el contenido de EcuadorCo desde aquí.
+                </p>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon-magenta"><i class="bi bi-newspaper"></i></div>
+                    <div class="kpi-info">
+                        <div class="kpi-label">Noticias</div>
+                        <div class="kpi-value" style="font-size:0.85rem;color:var(--text-secondary);">Publica y edita</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon-naranja"><i class="bi bi-chat-quote-fill"></i></div>
+                    <div class="kpi-info">
+                        <div class="kpi-label">Testimonios</div>
+                        <div class="kpi-value" style="font-size:0.85rem;color:var(--text-secondary);">Historias de éxito</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon-purpura"><i class="bi bi-envelope-fill"></i></div>
+                    <div class="kpi-info">
+                        <div class="kpi-label">Solicitudes</div>
+                        <div class="kpi-value" style="font-size:0.85rem;color:var(--text-secondary);">Revisa y gestiona</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon-azul"><i class="bi bi-shield-check-fill"></i></div>
+                    <div class="kpi-info">
+                        <div class="kpi-label">Estado sistema</div>
+                        <div class="kpi-value" style="font-size:1rem;color:#19c864;">Activo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accesos rápidos -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <span class="table-card-title"><i class="bi bi-newspaper"></i> Noticias</span>
+                        <a th:href="@{/admin/news/create}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-lg"></i> Nueva
+                        </a>
+                    </div>
+                    <div style="padding:1.25rem 1.5rem;">
+                        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1rem;">
+                            Publica, edita y elimina noticias del portal.
+                        </p>
+                        <a th:href="@{/admin/news}" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;">
+                            <i class="bi bi-list-ul"></i> Ver todas las noticias
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <span class="table-card-title"><i class="bi bi-chat-quote-fill"></i> Testimonios</span>
+                        <a th:href="@{/admin/testimonials/create}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-lg"></i> Nuevo
+                        </a>
+                    </div>
+                    <div style="padding:1.25rem 1.5rem;">
+                        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1rem;">
+                            Crea, edita y elimina historias de éxito.
+                        </p>
+                        <a th:href="@{/admin/testimonials}" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;">
+                            <i class="bi bi-list-ul"></i> Ver todos los testimonios
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <span class="table-card-title"><i class="bi bi-envelope-fill"></i> Solicitudes</span>
+                    </div>
+                    <div style="padding:1.25rem 1.5rem;">
+                        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1rem;">
+                            Revisa y gestiona las solicitudes de contacto.
+                        </p>
+                        <a th:href="@{/admin/contact-requests}" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;">
+                            <i class="bi bi-list-ul"></i> Ver solicitudes
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-chat-quote-fill"></i> Gestión de Testimonios</h1>
+            <p>Administra los testimonios del portal</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding:2rem 1.5rem;">
+        <div class="table-card">
+            <div class="table-card-header">
+                <span class="table-card-title"><i class="bi bi-list-ul"></i> Lista de Testimonios</span>
+                <div style="display:flex;gap:0.6rem;">
+                    <a th:href="@{/admin}" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left"></i> Dashboard</a>
+                    <a th:href="@{/admin/testimonials/create}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Nuevo</a>
+                </div>
+            </div>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Testimonio</th>
+                    <th>Instagram</th>
+                    <th>Facebook</th>
+                    <th>Creado</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${testimonials}">
+                    <td>
+                        <img th:src="${t.photoUrl}" th:alt="${t.name}"
+                             style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--border);"/>
+                    </td>
+                    <td style="font-weight:600;" th:text="${t.name}">Nombre</td>
+                    <td style="max-width:200px;">
+                        <span th:if="${t.message != null and !t.message.isEmpty()}"
+                              th:text="${#strings.abbreviate(t.message, 75)}"
+                              style="font-size:0.82rem;color:var(--text-secondary);font-style:italic;"></span>
+                        <span th:unless="${t.message != null and !t.message.isEmpty()}" style="color:var(--text-secondary);">—</span>
+                    </td>
+                    <td>
+                        <a th:if="${t.instagramUrl != null and !t.instagramUrl.isEmpty()}"
+                           th:href="${t.instagramUrl}" target="_blank" style="color:var(--purpura);">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <span th:unless="${t.instagramUrl != null and !t.instagramUrl.isEmpty()}" style="color:var(--text-secondary);">—</span>
+                    </td>
+                    <td>
+                        <a th:if="${t.facebookUrl != null and !t.facebookUrl.isEmpty()}"
+                           th:href="${t.facebookUrl}" target="_blank" style="color:var(--azul);">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <span th:unless="${t.facebookUrl != null and !t.facebookUrl.isEmpty()}" style="color:var(--text-secondary);">—</span>
+                    </td>
+                    <td th:text="${#temporals.format(t.creationDate, 'dd/MM/yyyy')}">Fecha</td>
+                    <td>
+                        <a th:href="@{/admin/testimonials/edit/{id}(id=${t.id})}" class="btn btn-outline btn-sm">
+                            <i class="bi bi-pencil"></i> Editar
+                        </a>
+                        <a th:href="@{/admin/testimonials/delete/{id}(id=${t.id})}" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(testimonials)}">
+                    <td colspan="7" style="text-align:center;padding:2.5rem;color:var(--text-secondary);">
+                        <i class="bi bi-chat-quote" style="font-size:1.8rem;display:block;margin-bottom:0.5rem;opacity:0.3;"></i>
+                        No hay testimonios registrados
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

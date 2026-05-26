@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-people-fill"></i> Sobre Nosotros</h1>
+            <p>Conoce nuestra misión y visión</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding:3rem 1.5rem;max-width:820px;">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+            <div style="background:var(--bg-surface);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);border-top:3px solid var(--magenta);">
+                <div style="width:44px;height:44px;background:rgba(232,41,92,0.10);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                    <i class="bi bi-bullseye" style="color:var(--magenta);font-size:1.2rem;"></i>
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:1.25rem;font-weight:800;margin-bottom:0.75rem;">Nuestra Misión</h2>
+                <p style="color:var(--text-secondary);line-height:1.75;font-size:0.92rem;">
+                    EcuadorCo nació con la convicción de que el progreso humano es posible cuando las personas cuentan con las herramientas, el conocimiento y el acompañamiento adecuados. Trabajamos para impulsar el desarrollo productivo y personal de personas, familias y empresas en todo Ecuador.
+                </p>
+            </div>
+            <div style="background:var(--bg-surface);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);border-top:3px solid var(--azul);">
+                <div style="width:44px;height:44px;background:rgba(74,184,232,0.10);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                    <i class="bi bi-eye-fill" style="color:var(--azul);font-size:1.2rem;"></i>
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:1.25rem;font-weight:800;margin-bottom:0.75rem;">Nuestra Visión</h2>
+                <p style="color:var(--text-secondary);line-height:1.75;font-size:0.92rem;">
+                    Ser la organización de referencia en Ecuador para el desarrollo humano integral, reconocida por transformar vidas y comunidades a través de la educación, el emprendimiento y la innovación social.
+                </p>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a th:href="@{/contacto}" class="btn btn-primary"><i class="bi bi-envelope"></i> Contáctanos</a>
+            <a th:href="@{/}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver al inicio</a>
+        </div>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

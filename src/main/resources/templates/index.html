@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="bi bi-geo-alt-fill"></i> Ecuador &nbsp;·&nbsp; Progreso Real</div>
+        <h1 class="hero-title">
+          Impulsamos el<br/>
+          <span>futuro humano</span><br/>
+          y productivo
+        </h1>
+        <p class="hero-sub">Acompañamos a personas, familias y empresas en Ecuador hacia metas reales. Juntos construimos un mejor mañana.</p>
+        <div class="hero-actions">
+          <a th:href="@{/noticias}" class="btn btn-primary"><i class="bi bi-newspaper"></i> Ver noticias</a>
+          <a th:href="@{/contacto}" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);color:#fff;"><i class="bi bi-envelope"></i> Contáctanos</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-logo-display">
+          <img src="logo.png" alt="EcuadorCo" onerror="this.parentElement.style.display='none'"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stat-item">
+        <div class="stat-number">1200K</div>
+        <div class="stat-label">Personas impactadas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Empresas aliadas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Años de trayectoria</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Provincias activas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICIAS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Últimas publicaciones</div>
+          <h2 class="section-title">Noticias destacadas</h2>
+        </div>
+        <a th:href="@{/noticias}" class="section-link">Ver todas <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="news-grid" th:if="${not #lists.isEmpty(newsList)}">
+        <article class="news-card" th:each="news : ${newsList}">
+          <div class="news-img-wrap">
+            <img th:if="${news.imageUrl != null}" th:src="${news.imageUrl}" th:alt="${news.title}" class="news-img"/>
+            <div th:unless="${news.imageUrl != null}" class="news-img-placeholder"><i class="bi bi-newspaper"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span th:text="${news.publicationDate}">2026-01-01</span>
+              <span th:if="${news.author != null}" th:text="'· ' + ${news.author}"></span>
+            </div>
+            <h3 class="news-title" th:text="${news.title}">Título</h3>
+            <p class="news-summary" th:text="${news.summary}">Resumen...</p>
+            <a th:href="@{'/noticias/' + ${news.id}}" class="news-link">Leer más <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+      <p th:if="${#lists.isEmpty(newsList)}" style="color:var(--text-secondary);text-align:center;padding:3rem 0;">
+        <i class="bi bi-newspaper" style="font-size:2rem;display:block;margin-bottom:0.5rem;opacity:0.3;"></i>
+        No hay noticias publicadas aún.
+      </p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section section-alt" th:if="${not #lists.isEmpty(testimonials)}">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Comunidad</div>
+          <h2 class="section-title">Lo que dicen de nosotros</h2>
+        </div>
+        <a th:href="@{/testimonios}" class="section-link">Ver todos <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" th:each="t : ${testimonials}">
+          <img th:src="${t.photoUrl}" th:alt="${t.name}" class="testimonial-photo"/>
+          <div class="testimonial-name" th:text="${t.name}">Nombre</div>
+          <p class="testimonial-message" th:if="${t.message != null}" th:text="${t.message}"></p>
+          <div class="testimonial-socials">
+            <a th:if="${t.instagramUrl != null}" th:href="${t.instagramUrl}" target="_blank" class="testimonial-social"><i class="bi bi-instagram"></i></a>
+            <a th:if="${t.facebookUrl != null}" th:href="${t.facebookUrl}" target="_blank" class="testimonial-social"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>¿Listo para transformar tu futuro?</h2>
+      <p>Contáctanos hoy y descubre cómo podemos acompañarte en el camino al éxito.</p>
+      <a th:href="@{/contacto}" class="btn btn-primary" style="font-size:1rem;padding:0.85rem 2.5rem;">
+        <i class="bi bi-send-fill"></i> Contactar ahora
+      </a>
+    </div>
+  </section>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

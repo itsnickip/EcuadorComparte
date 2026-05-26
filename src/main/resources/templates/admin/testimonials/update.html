@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-pencil-square"></i> Editar Testimonio</h1>
+        </div>
+    </div>
+
+    <div class="container" style="max-width:560px; padding-bottom:3rem;">
+        <div class="card">
+            <div class="card-body" style="padding:2.5rem;">
+                <form th:action="@{/admin/testimonials/edit/{id}(id=${testimonial.id})}" method="post">
+
+                    <div class="form-group">
+                        <label class="form-label">Nombre completo *</label>
+                        <input type="text" name="name" th:value="${testimonial.name}" class="form-control" placeholder="Nombre completo" required/>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mensaje del testimonio</label>
+                        <textarea name="message" class="form-control"
+                                  th:text="${testimonial.message}"
+                                  rows="4"
+                                  style="resize:vertical;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">URL de la Foto *</label>
+                        <input type="url" name="photoUrl" th:value="${testimonial.photoUrl}" class="form-control" placeholder="https://..." required/>
+                        <div th:if="${testimonial.photoUrl != null}" style="margin-top:0.75rem; display:flex; align-items:center; gap:1rem;">
+                            <img th:src="${testimonial.photoUrl}" style="width:50px; height:50px; border-radius:50%; object-fit:cover;"/>
+                            <span style="font-size:0.85rem; color:var(--text-secondary);">Foto actual</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Instagram</label>
+                        <input type="url" name="instagramUrl" th:value="${testimonial.instagramUrl}" class="form-control" placeholder="https://instagram.com/..."/>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Facebook</label>
+                        <input type="url" name="facebookUrl" th:value="${testimonial.facebookUrl}" class="form-control" placeholder="https://facebook.com/..."/>
+                    </div>
+
+                    <div style="display:flex; gap:1rem; margin-top:1rem;">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Actualizar</button>
+                        <a th:href="@{/admin/testimonials}" class="btn btn-outline">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+  <div class="page-header">
+    <div class="container">
+      <h1><i class="bi bi-newspaper"></i> Gestión de Noticias</h1>
+      <p>Administra las publicaciones del portal</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding:2rem 1.5rem;">
+    <div class="table-card">
+      <div class="table-card-header">
+        <span class="table-card-title"><i class="bi bi-list-ul"></i> Lista de Noticias</span>
+        <div style="display:flex;gap:0.6rem;">
+          <a th:href="@{/admin}" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left"></i> Dashboard</a>
+          <a th:href="@{/admin/news/create}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Nueva Noticia</a>
+        </div>
+      </div>
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Título</th>
+          <th>Autor</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="news : ${newsList}">
+          <td style="font-weight:600;" th:text="${news.title}">Título</td>
+          <td th:text="${news.author}">Autor</td>
+          <td th:text="${news.publicationDate}">Fecha</td>
+          <td><span class="badge" th:text="${news.state.visualName}">Estado</span></td>
+          <td>
+            <a th:href="@{/admin/news/edit/{id}(id=${news.id})}" class="btn btn-outline btn-sm">
+              <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a th:href="@{/admin/news/delete/{id}(id=${news.id})}" class="btn btn-danger btn-sm">
+              <i class="bi bi-trash"></i> Eliminar
+            </a>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(newsList)}">
+          <td colspan="5" style="text-align:center;padding:2.5rem;color:var(--text-secondary);">
+            <i class="bi bi-newspaper" style="font-size:1.8rem;display:block;margin-bottom:0.5rem;opacity:0.3;"></i>
+            No hay noticias registradas
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-plus-circle"></i> Nuevo Testimonio</h1>
+        </div>
+    </div>
+    <div class="container" style="max-width:580px;padding:2rem 1.5rem;">
+        <div style="background:var(--bg);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:2.25rem;">
+            <form th:action="@{/admin/testimonials}" th:object="${testimonialRequest}" method="post">
+                <div class="form-group">
+                    <label class="form-label">Nombre completo *</label>
+                    <input type="text" th:field="*{name}" class="form-control" placeholder="Nombre completo" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">URL de la Foto *</label>
+                    <input type="url" th:field="*{photoUrl}" class="form-control" placeholder="https://..." required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Testimonio / Mensaje</label>
+                    <textarea th:field="*{message}" class="form-control" placeholder="Su experiencia o mensaje..."></textarea>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Instagram</label>
+                        <input type="url" th:field="*{instagramUrl}" class="form-control" placeholder="https://instagram.com/..."/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Facebook</label>
+                        <input type="url" th:field="*{facebookUrl}" class="form-control" placeholder="https://facebook.com/..."/>
+                    </div>
+                </div>
+                <div style="display:flex;gap:0.75rem;margin-top:0.5rem;">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                    <a th:href="@{/admin/testimonials}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

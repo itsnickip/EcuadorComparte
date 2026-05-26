@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+  <div class="not-found">
+    <div>
+      <div class="not-found-code">404</div>
+      <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin-bottom:0.75rem;">Página no encontrada</h2>
+      <p style="color:var(--text-secondary);margin-bottom:2rem;">El recurso que buscas no existe o fue eliminado.</p>
+      <a th:href="@{/}" class="btn btn-primary"><i class="bi bi-house-fill"></i> Volver al inicio</a>
+    </div>
+  </div>
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

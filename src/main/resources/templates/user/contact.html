@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-envelope-fill"></i> Contacto</h1>
+            <p>Envíanos un mensaje y te responderemos pronto</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 3rem 0; max-width: 600px;">
+
+        <div th:if="${param.success}" class="alert alert-success" style="margin-bottom: 1.5rem;">
+            <i class="bi bi-check-circle-fill"></i> ¡Tu mensaje fue enviado correctamente! Nos pondremos en contacto contigo pronto.
+        </div>
+
+        <div class="card">
+            <div class="card-body" style="padding: 2.5rem;">
+                <form th:action="@{/contacto}" th:object="${contactRequest}" method="post">
+
+                    <div class="form-group">
+                        <label class="form-label" for="name"><i class="bi bi-person"></i> Nombre completo</label>
+                        <input type="text" id="name" th:field="*{name}" class="form-control" placeholder="Tu nombre" required/>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email"><i class="bi bi-envelope"></i> Correo electrónico</label>
+                        <input type="email" id="email" th:field="*{email}" class="form-control" placeholder="correo@ejemplo.com" required/>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="telephone"><i class="bi bi-telephone"></i> Teléfono</label>
+                        <input type="tel" id="telephone" th:field="*{telephone}" class="form-control" placeholder="+593 999 999 999"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="purpose"><i class="bi bi-tag"></i> Propósito</label>
+                        <select id="purpose" th:field="*{purpose}" class="form-control">
+                            <option value="">Selecciona una opción...</option>
+                            <option th:each="f : ${finalidades}" th:value="${f}" th:text="${f.visualName}"></option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top: 0.5rem;">
+                        <i class="bi bi-send"></i> Enviar mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

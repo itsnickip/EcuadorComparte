@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+  <div class="container" style="max-width:500px; padding:3rem 0;">
+    <div class="card" style="border-color:rgba(220,53,69,0.3);">
+      <div class="card-body" style="padding:2.5rem;">
+        <div style="text-align:center; margin-bottom:2rem;">
+          <div style="width:64px; height:64px; background:rgba(220,53,69,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem;">
+            <i class="bi bi-trash3-fill" style="font-size:1.5rem; color:#dc3545;"></i>
+          </div>
+          <h2 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:0.5rem;">Eliminar Testimonio</h2>
+          <p style="color:var(--text-secondary);">Esta acción no se puede deshacer.</p>
+        </div>
+
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:0.75rem; padding:1.25rem; margin-bottom:2rem;">
+          <div style="display:flex; gap:0.75rem; margin-bottom:0.75rem;">
+            <strong style="min-width:70px; color:var(--text-secondary); font-size:0.85rem;">Nombre:</strong>
+            <span th:text="${testimonial.name}"></span>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:center;">
+            <strong style="min-width:70px; color:var(--text-secondary); font-size:0.85rem;">Foto:</strong>
+            <img th:src="${testimonial.photoUrl}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;"/>
+          </div>
+        </div>
+
+        <form th:action="@{/admin/testimonials/delete/{id}(id=${testimonial.id})}" method="post">
+          <div style="display:flex; gap:1rem;">
+            <button type="submit" class="btn btn-sm" style="flex:1; background:#dc3545; color:#fff; border:none; padding:0.75rem; border-radius:0.5rem; cursor:pointer;">
+              <i class="bi bi-trash"></i> Confirmar Eliminación
+            </button>
+            <a th:href="@{/admin/testimonials}" class="btn btn-outline btn-sm">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

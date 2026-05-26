@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+
+    <div class="container" style="max-width:800px; padding: 3rem 0;">
+        <a th:href="@{/noticias}" class="btn btn-outline" style="margin-bottom:2rem; display:inline-flex;">
+            <i class="bi bi-arrow-left"></i> Volver a noticias
+        </a>
+
+        <article>
+            <div th:if="${news.imageUrl != null}" style="margin-bottom:2rem;">
+                <img th:src="${news.imageUrl}" th:alt="${news.title}"
+                     style="width:100%; height:350px; object-fit:cover; border-radius:1rem;"/>
+            </div>
+
+            <div style="margin-bottom:1rem; color:var(--text-secondary); font-size:0.9rem; display:flex; gap:1rem; flex-wrap:wrap;">
+                <span><i class="bi bi-calendar3"></i> <span th:text="${news.publicationDate}"></span></span>
+                <span th:if="${news.author != null}"><i class="bi bi-person"></i> <span th:text="${news.author}"></span></span>
+                <span class="badge" th:text="${news.state.visualName}"></span>
+            </div>
+
+            <h1 style="font-family:var(--font-display); font-size:2rem; margin-bottom:1.5rem; line-height:1.3;" th:text="${news.title}">Título</h1>
+
+            <div th:if="${news.summary != null}" style="background:var(--bg-card); border-left:4px solid var(--verde-selva); padding:1rem 1.5rem; border-radius:0 0.5rem 0.5rem 0; margin-bottom:2rem; color:var(--text-secondary); font-style:italic;" th:text="${news.summary}"></div>
+
+            <div style="line-height:1.8; color:var(--text-primary); white-space:pre-wrap;" th:text="${news.content}">Contenido...</div>
+        </article>
+    </div>
+
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::content}, ~{::styles}, ~{::scripts})}">
+<head><th:block th:fragment="styles"></th:block></head>
+<body>
+<th:block th:fragment="content">
+  <div class="page-header"><div class="container"><h1><i class="bi bi-trash"></i> Eliminar Noticia</h1></div></div>
+  <div class="container" style="max-width:520px;padding:2rem 1.5rem;">
+    <div style="background:var(--bg);border-radius:var(--radius);border:1px solid rgba(220,53,69,0.25);padding:2.25rem;text-align:center;">
+      <div style="width:64px;height:64px;background:rgba(220,53,69,0.10);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+        <i class="bi bi-exclamation-triangle-fill" style="font-size:1.6rem;color:#dc3545;"></i>
+      </div>
+      <h2 style="font-family:var(--font-display);font-weight:800;margin-bottom:0.5rem;">¿Eliminar noticia?</h2>
+      <p style="color:var(--text-secondary);margin-bottom:0.5rem;">Esta acción no puede deshacerse.</p>
+      <p style="font-weight:600;margin-bottom:2rem;" th:text="${news.title}">Título</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;">
+        <form th:action="@{/admin/news/delete/{id}(id=${news.id})}" method="post">
+          <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+        </form>
+        <a th:href="@{/admin/news}" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </div>
+  </div>
+</th:block>
+<th:block th:fragment="scripts"></th:block>
+</body>
+</html>
